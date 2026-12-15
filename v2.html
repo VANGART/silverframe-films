@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SilverFrame · Yann V., réalisateur à Lyon</title>
+<meta name="description" content="Yann V. (SilverFrame, Lyon) tourne, monte et étalonne les films des agences. Trois films choisis pour vous.">
+<meta property="og:title" content="SilverFrame · vous gardez le client, je m'occupe du film">
+<meta property="og:description" content="Yann V., réalisateur à Lyon : tournage, montage, étalonnage.">
+<meta property="og:image" content="https://films.silverframeagency.com/media/og.jpg">
+<link rel="icon" href="media/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Page v2 (test A/B, 15/12/2026) : tout sombre, film d'abord, contact toujours à portée. Voir DESIGN.md */
+:root{
+  --noir:#0b0b0c; --noir2:#121214; --papier:#ebe8e2; --argent:#b9bcc3; --gris:#8f8b84; --gris-c:#cfcbc4;
+  --filet:rgba(235,232,226,.14); --rec:#d2402b;
+  --serif:'Instrument Serif',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'IBM Plex Sans',-apple-system,sans-serif; --marque:'Aboreto',Georgia,serif;
+  --g:clamp(18px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noir);color:var(--papier);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:300 17px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--papier);color:var(--noir);text-decoration:none;font:500 14px var(--mono);padding:16px 24px;border:1px solid var(--papier);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn.vide{background:transparent;color:var(--papier);border-color:rgba(235,232,226,.55)}
+.btn.vide:hover{background:var(--papier);color:var(--noir);border-color:var(--papier)}
+.btn.petit{padding:10px 16px;font-size:12px}
+.tel{font:400 14px var(--mono);text-decoration:none;border-bottom:1px solid rgba(235,232,226,.5);padding-bottom:2px}
+.tel:hover{border-color:var(--papier)}
+
+/* en-tête collé */
+.tete{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px var(--g);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.tete.plein{background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-color:var(--filet)}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{height:28px;width:auto}
+.marque span{font-family:var(--marque);font-size:13px;letter-spacing:.36em}
+.tete .droite{display:flex;gap:14px;align-items:center}
+.langue{background:none;border:1px solid var(--filet);padding:5px 10px;font:500 11px var(--mono);cursor:pointer;color:var(--papier)}
+@media(max-width:560px){.marque span{display:none}}
+
+/* ouverture */
+.ouv{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.ouv video,.ouv .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.ouv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 28%,rgba(11,11,12,.55) 62%,var(--noir) 100%)}
+.ouv .contenu{position:relative;z-index:2;width:100%;padding:120px var(--g) clamp(34px,6vw,72px)}
+.kicker{display:flex;gap:10px;align-items:center;color:var(--gris-c);margin-bottom:22px}
+.kicker b{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:none}
+.ouv h1{font:400 clamp(46px,8.6vw,134px)/.94 var(--serif);letter-spacing:-.015em;max-width:13ch}
+.ouv h1 em{font-style:italic;color:var(--argent)}
+.ouv .sous{margin-top:26px;max-width:46ch;font-size:clamp(17px,1.6vw,20px);color:var(--gris-c)}
+.ouv .actions{margin-top:34px;display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center}
+.ouv .tc{position:absolute;z-index:2;top:78px;right:var(--g);color:var(--gris-c)}
+@media(max-width:560px){.ouv .tc{display:none}.ouv .actions .btn{flex:1 1 100%;justify-content:center}}
+
+/* bande de preuves */
+.preuves{padding:22px var(--g);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);display:flex;gap:10px 30px;flex-wrap:wrap;align-items:baseline;background:var(--noir2)}
+.preuves .lab{color:var(--gris)}
+.preuves .noms{font:400 clamp(18px,1.9vw,24px)/1.4 var(--serif);color:var(--gris-c)}
+
+/* préparé pour vous */
+.perso{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding:clamp(56px,8vw,110px) var(--g);align-items:center;border-bottom:1px solid var(--filet)}
+.perso[hidden]{display:none}
+.perso .lab{color:var(--rec);text-transform:uppercase;letter-spacing:.06em}
+.perso h2{font:400 clamp(34px,4.4vw,62px)/1.02 var(--serif);margin-top:10px}
+.perso .idee{margin-top:20px;font-size:19px;max-width:46ch;color:var(--gris-c)}
+.perso .btn{margin-top:28px}
+.perso video{width:100%;max-height:78svh;background:#000;border:1px solid var(--filet)}
+.perso.sans-video{grid-template-columns:1fr}
+@media(max-width:820px){.perso{grid-template-columns:1fr}}
+
+/* bobines */
+.bobines{padding:clamp(56px,8vw,120px) var(--g)}
+.bobines h2{font:400 clamp(34px,4.6vw,64px)/1 var(--serif);max-width:20ch}
+.bobines .sous{color:var(--gris);margin-top:14px;max-width:52ch}
+.grille{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.bobine{cursor:pointer}
+.bobine .img{position:relative;overflow:hidden;background:#000;aspect-ratio:4/3}
+.bobine img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.92}
+.bobine:hover img{transform:scale(1.04);opacity:1}
+.bobine .img i{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border:1px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;font:11px var(--mono);font-style:normal;color:#fff;background:rgba(0,0,0,.25)}
+.bobine .img span{position:absolute;right:10px;bottom:10px;font:500 11.5px var(--mono);color:#fff;background:rgba(0,0,0,.55);padding:3px 7px}
+.bobine:hover .img i{background:#fff;color:#000}
+.bobine .num{margin-top:16px;font:500 12px var(--mono);color:var(--rec)}
+.bobine h3{font:400 clamp(26px,2.6vw,36px)/1.05 var(--serif);margin:6px 0 8px}
+.bobine p{color:var(--gris-c);font-size:15.5px}
+.bobine .gen{margin-top:10px;color:var(--gris)}
+@media(max-width:860px){.grille{grid-template-columns:1fr}.bobine .img{aspect-ratio:16/9}}
+.autres{margin-top:34px;color:var(--gris);line-height:2}
+.autres button{background:none;border:0;color:var(--papier);font:400 15px var(--sans);cursor:pointer;border-bottom:1px solid var(--filet);margin-right:14px;padding:0}
+.autres button:hover{border-color:var(--papier)}
+
+/* méthode en 3 temps */
+.methode{padding:clamp(56px,8vw,110px) var(--g);background:var(--noir2);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
+.methode h2{font:400 clamp(32px,4vw,56px)/1.02 var(--serif);max-width:22ch}
+.etapes{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.etape{border-top:1px solid var(--papier);padding-top:16px}
+.etape .n{color:var(--rec);font:500 12px var(--mono)}
+.etape h3{font:400 clamp(24px,2.3vw,32px)/1.1 var(--serif);margin:8px 0 10px}
+.etape p{color:var(--gris-c);font-size:16px;max-width:36ch}
+@media(max-width:860px){.etapes{grid-template-columns:1fr}}
+
+/* paroles */
+.paroles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);padding:clamp(48px,7vw,100px) var(--g);border-bottom:1px solid var(--filet)}
+.paroles blockquote{font:400 clamp(22px,2.3vw,30px)/1.3 var(--serif)}
+.paroles cite{display:block;margin-top:16px;font:400 12px var(--mono);font-style:normal;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:860px){.paroles{grid-template-columns:1fr}}
+
+/* appel final */
+.signe{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(64px,9vw,140px) var(--g)}
+.signe img{width:clamp(130px,17vw,220px);aspect-ratio:4/5;object-fit:cover;filter:grayscale(.25)}
+.signe h2{font:400 clamp(38px,5.4vw,80px)/1 var(--serif);max-width:15ch}
+.signe p{margin-top:16px;max-width:48ch;font-size:18px;color:var(--gris-c)}
+.signe .liens{margin-top:28px;display:flex;gap:16px 24px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.signe{grid-template-columns:1fr}.signe .liens .btn{flex:1 1 100%;justify-content:center}}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px var(--g) 90px;border-top:1px solid var(--filet);color:var(--gris)}
+
+/* barre collée mobile */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);backdrop-filter:blur(8px);border-top:1px solid var(--filet);transform:translateY(110%);transition:transform .3s}
+.barre.vue{transform:none}
+.barre .btn{flex:1;justify-content:center;padding:14px 10px}
+@media(max-width:700px){.barre{display:flex}.tete .btn.petit{display:none}}
+
+/* lecteur */
+.lecteur{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.96);display:none;align-items:center;justify-content:center;padding:64px 16px 20px;flex-direction:column;gap:18px}
+.lecteur.ouvert{display:flex}
+.lecteur .cadre{width:min(1280px,100%);max-height:calc(100svh - 170px);aspect-ratio:16/9;position:relative;background:#000}
+.lecteur .cadre.vertical{aspect-ratio:9/16;width:auto;height:calc(100svh - 170px)}
+.lecteur iframe,.lecteur video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lecteur .fermer{position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:20px;cursor:pointer;border-radius:50%}
+.lecteur .titre{position:absolute;top:26px;left:18px;right:80px;color:var(--gris-c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+
+<header class="tete" id="tete">
+  <a class="marque" href="https://www.silverframeagency.com" target="_blank" rel="noopener"><img src="media/logo-silverframe-blanc.png" alt=""><span>SILVERFRAME</span></a>
+  <div class="droite"><a class="btn petit" data-mail="haut" href="mailto:silverframeagency@gmail.com" data-t="ecrire">Écrire à Yann</a><button class="langue" id="langue" type="button">EN</button></div>
+</header>
+
+<section class="ouv">
+  <video id="boucle" autoplay muted loop playsinline preload="metadata" poster="media/boucle.jpg"><source src="media/boucle.mp4" type="video/mp4"></video>
+  <div class="tc mono"><span id="tc">00:00:00:00</span></div>
+  <div class="contenu">
+    <div class="kicker mono"><b></b><span id="kicker">Yann V., réalisateur à Lyon</span></div>
+    <h1><span data-t="h1a">Vous gardez le client.</span> <em data-t="h1b">Je m'occupe du film.</em></h1>
+    <p class="sous" data-t="sous">Réalisation, tournage, montage, étalonnage. Je produis les films des agences, sous mon nom ou sous le leur.</p>
+    <div class="actions">
+      <a class="btn" data-mail="ouverture" href="mailto:silverframeagency@gmail.com"><span data-t="ecrire">Écrire à Yann</span></a>
+      <button class="btn vide" type="button" onclick="voirFilm()"><span>▶</span><span data-t="lancer">Voir le film, 1 minute</span></button>
+      <a class="tel" href="tel:+33677521036" onclick="note('contact','tel-ouverture')">06 77 52 10 36</a>
+    </div>
+  </div>
+</section>
+
+<section class="preuves">
+  <span class="lab mono" data-t="t_clients">Ils m'ont confié des films</span>
+  <span class="noms" data-t="noms">Crédit Agricole, Fédération française de football, Deutsche Welle, Wella, Don Papa Rum, M. Chapoutier, The Ink Factory, Aluna Festival</span>
+</section>
+
+<section class="perso" id="perso" hidden>
+  <div>
+    <div class="lab mono" data-t="p_lab">Préparé pour vous</div>
+    <h2 id="persoTitre" data-t="p_titre">Ce que je ferais pour vous</h2>
+    <p class="idee" id="persoIdee"></p>
+    <a class="btn" data-mail="idee" href="mailto:silverframeagency@gmail.com" data-t="p_btn">On en parle</a>
+  </div>
+  <div id="persoVideo"></div>
+</section>
+
+<section class="bobines" id="bobines">
+  <h2 id="titreBobines" data-t="bob_titre">Trois films choisis pour vous</h2>
+  <p class="sous" data-t="bob_sous">Chacun a été tourné, monté et étalonné par moi.</p>
+  <div class="grille" id="liste"></div>
+  <div class="autres" id="autres"></div>
+</section>
+
+<section class="methode">
+  <h2 data-t="m_titre">Un brief, même incomplet, suffit</h2>
+  <div class="etapes">
+    <div class="etape"><div class="n">01</div><h3 data-t="e1t">Vous m'écrivez</h3><p data-t="e1p">Un mail de deux lignes : le client, le type de film, la date si vous l'avez.</p></div>
+    <div class="etape"><div class="n">02</div><h3 data-t="e2t">Je reviens avec une approche</h3><p data-t="e2p">Une idée de réalisation et une estimation, pour que vous puissiez la montrer à votre client.</p></div>
+    <div class="etape"><div class="n">03</div><h3 data-t="e3t">Je produis tout</h3><p data-t="e3p">Repérage, tournage, montage, étalonnage et déclinaisons réseaux. Seul pour un format court, en équipe pour un film de marque.</p></div>
+  </div>
+</section>
+
+<section class="paroles">
+  <blockquote><span data-t="q1">« Nous travaillons avec SilverFrame depuis plus d'un an. Une structure incroyable et un professionnalisme rarissime. »</span><cite>M&amp;R Digital Agency</cite></blockquote>
+  <blockquote><span data-t="q2">« Ils ont signé la totalité des vidéos de VANGART. Toujours hyper quali. »</span><cite>Benjamin Beau, VANGART</cite></blockquote>
+</section>
+
+<section class="signe" id="contact">
+  <img src="media/yann.jpg" alt="Yann V." loading="lazy">
+  <div>
+    <h2 id="titreContact" data-t="s_titre">Un tournage en vue ?</h2>
+    <p data-t="s_p">Écrivez-moi, même avec un brief incomplet. Je reviens vers vous avec une approche et une estimation.</p>
+    <div class="liens">
+      <a class="btn" data-mail="bas" href="mailto:silverframeagency@gmail.com" data-t="ecrire">Écrire à Yann</a>
+      <a class="tel" href="tel:+33677521036" onclick="note('contact','tel-bas')">06 77 52 10 36</a>
+    </div>
+  </div>
+</section>
+
+<footer class="mono"><span>SilverFrame Agency · 99 rue de la Part-Dieu, 69003 Lyon · <a href="https://www.silverframeagency.com" target="_blank" rel="noopener">silverframeagency.com</a></span><span><span data-t="pied">Page préparée pour vous</span> · <a href="https://www.silverframeagency.com/mentions-legales/#prospection" target="_blank" rel="noopener" data-t="confid">Pourquoi cette page, vos données</a></span></footer>
+
+<div class="barre" id="barre">
+  <a class="btn" data-mail="barre" href="mailto:silverframeagency@gmail.com" data-t="ecrire">Écrire à Yann</a>
+  <a class="btn vide" href="tel:+33677521036" onclick="note('contact','tel-barre')" data-t="appeler">Appeler</a>
+</div>
+
+<div class="lecteur" id="lecteur" role="dialog" aria-modal="true">
+  <div class="titre mono" id="lecteurTitre"></div>
+  <button class="fermer" type="button" onclick="fermer()" aria-label="Fermer">×</button>
+  <div class="cadre" id="cadre"></div>
+  <a class="btn" data-mail="lecteur" href="mailto:silverframeagency@gmail.com" data-t="ecrire">Écrire à Yann</a>
+</div>
+
+<script>
+const SUPA = 'https://qhiolpewbhwuufxtbjew.supabase.co';
+const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoaW9scGV3Ymh3dXVmeHRiamV3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxMzExNjgsImV4cCI6MjEwMjcwNzE2OH0.B0Po6BYk4i3lD9wRHz5Xh0wC7FhsaXEb4P0WYVZ8c00';
+
+// Films de Yann (Vimeo). v = vertical. gen = ce que Yann a fait.
+const FILMS = {
+  'ca-fff':      {vimeo:'1217039625', client:'Crédit Agricole × Lorem × FFF', titre:{fr:"Un match de l'équipe de France, vu par l'artiste Lorem", en:"A France national team match, seen through the artist Lorem"}, gen:{fr:'Réalisation, tournage, montage', en:'Direction, shoot, edit'}, duree:'1:06', v:true},
+  'ca-candice':  {vimeo:'1059358866', client:'Crédit Agricole', titre:{fr:'Portrait de Candice Chlovy, agricultrice en Auvergne-Rhône-Alpes', en:'Portrait of Candice Chlovy, a farmer in the French Alps region'}, gen:{fr:'Réalisation, tournage, étalonnage', en:'Direction, shoot, grade'}, duree:'3:33'},
+  'ca-campagne': {vimeo:'1059359955', client:'Crédit Agricole', titre:{fr:'Campagne régionale « Agissons au cœur de nos territoires »', en:'Regional campaign for Crédit Agricole'}, gen:{fr:'Réalisation, montage, étalonnage', en:'Direction, edit, grade'}, duree:'3:29'},
+  'keyena':      {vimeo:'1059359077', client:'Keyena × Artik', titre:{fr:'Des pointes peintes à la main, une sprinteuse, un stade de nuit', en:'Hand-painted spikes, a sprinter, a stadium at night'}, gen:{fr:'Réalisation, tournage, étalonnage', en:'Direction, shoot, grade'}, duree:'0:33'},
+  'don-papa':    {vimeo:'1168529161', client:'Don Papa Rum', titre:{fr:'Winterlandia, un bar éphémère en station de ski', en:'Winterlandia, a pop-up bar in a ski resort'}, gen:{fr:'Captation, montage vertical', en:'Coverage, vertical edit'}, duree:'0:45', v:true},
+  'ink-factory': {vimeo:'1188031932', client:'The Ink Factory', titre:{fr:'Aftermovie de la convention internationale de tatouage de Lyon', en:'Aftermovie of the Lyon international tattoo convention'}, gen:{fr:'Captation, montage, étalonnage', en:'Coverage, edit, grade'}, duree:'2:34'},
+  'ozur':        {vimeo:'1188034228', client:'Ozur', titre:{fr:'La collection de maillots, portée par une nageuse olympique', en:'The swimwear collection, worn by an Olympic swimmer'}, gen:{fr:'Tournage, montage vertical', en:'Shoot, vertical edit'}, duree:'0:49', v:true},
+  'vjm':         {vimeo:'1176655479', client:'VJM', titre:{fr:'Le sertissage, filmé en macro', en:'Stone setting, shot in macro'}, gen:{fr:'Tournage macro, étalonnage', en:'Macro shoot, grade'}, duree:'0:24'},
+  'monfairepart':{vimeo:'890836795',  client:'Monfairepart', titre:{fr:"Dans l'atelier de fabrication", en:'Inside the production workshop'}, gen:{fr:'Tournage, montage', en:'Shoot, edit'}, duree:'0:34'},
+  'vangart-fab': {vimeo:'691045247',  client:'VANGART', titre:{fr:'La fabrication des toiles brodées', en:'How the embroidered artworks are made'}, gen:{fr:'Réalisation, tournage, étalonnage', en:'Direction, shoot, grade'}, duree:'1:29'},
+  'vangart-macro':{vimeo:'794421371', client:'VANGART', titre:{fr:'Le fil, de très près', en:'Thread, up close'}, gen:{fr:'Réalisation, effets, étalonnage', en:'Direction, VFX, grade'}, duree:'0:50'},
+  'telethon':    {vimeo:'1039204100', client:'LOREM × VANGART', titre:{fr:'Une œuvre pour le Téléthon 2024', en:'An artwork for the 2024 Téléthon'}, gen:{fr:'Tournage, montage vertical', en:'Shoot, vertical edit'}, duree:'0:30', v:true},
+  'sunborn':     {vimeo:'1156001897', client:'Sunborn', titre:{fr:'« Glacier », clip', en:'“Glacier”, music video'}, gen:{fr:'Réalisation, montage, étalonnage', en:'Direction, edit, grade'}, duree:'4:58'},
+  'ultimate':    {vimeo:'1039051701', client:'Adrien Gonzales ft. EIGA', titre:{fr:'« Ultimate », clip', en:'“Ultimate”, music video'}, gen:{fr:'Réalisation, montage, étalonnage', en:'Direction, edit, grade'}, duree:'3:21'},
+  'bears':       {vimeo:'751282874',  client:"Bear's Towers", titre:{fr:'« Hometown », clip', en:'“Hometown”, music video'}, gen:{fr:'Réalisation, montage, étalonnage', en:'Direction, edit, grade'}, duree:'3:02'},
+};
+const PAR_TYPE = {
+  pub:['keyena','vangart-macro','ca-fff'], event:['ink-factory','don-papa','ca-fff'], social:['ca-fff','ozur','don-papa'],
+  corporate:['ca-candice','vjm','vangart-fab'], prod:['vangart-macro','keyena','sunborn'], label:['sunborn','ultimate','bears'],
+  marque:['keyena','ca-fff','vangart-macro'], exposant:['don-papa','ink-factory','ca-fff'], organisateur:['ink-factory','don-papa','ca-campagne'],
+  sport:['keyena','ozur','ca-fff'], vin:['vangart-macro','don-papa','ca-candice'], defaut:['ca-fff','keyena','ca-candice']
+};
+
+
+const T = {
+  en:{h1a:'You keep the client.',h1b:'I take care of the film.',sous:'Direction, shoot, edit, colour grade. I produce films for agencies, under my name or theirs.',ecrire:'Email Yann',lancer:'Watch the film, 1 minute',appeler:'Call',t_clients:'Brands that trusted me with a film',noms:'Crédit Agricole, French Football Federation, Deutsche Welle, Wella, Don Papa Rum, M. Chapoutier, The Ink Factory, Aluna Festival',p_lab:'Prepared for you',p_titre:'What I would do for you',p_btn:"Let's talk about it",bob_titre:'Three films picked for you',bob_sous:'Each one was shot, edited and graded by me.',m_titre:'A rough brief is enough',e1t:'You write to me',e1p:'Two lines by email: the client, the kind of film, the date if you have one.',e2t:'I come back with an approach',e2p:'A direction idea and an estimate, so you can show it to your client.',e3t:'I produce everything',e3p:'Scouting, shoot, edit, grade and social cut-downs. Alone for a short format, with a crew for a brand film.',q1:'“We have worked with SilverFrame for over a year. An incredible outfit and rare professionalism.”',q2:'“They made every single VANGART video. Always top quality.”',s_titre:'A shoot coming up?',s_p:'Write to me, even with a rough brief. I will come back with an approach and an estimate.',pied:'Page prepared for you',confid:'Why this page, your data',voir:'Watch',autres:'More films:',kicker:'Yann V., director based in Lyon'},
+  fr:{voir:'Regarder',autres:'Autres films :',kicker:'Yann V., réalisateur à Lyon'}
+};
+
+const q = new URLSearchParams(location.search);
+const jeton = (q.get('c') || '').slice(0, 20);
+let langue = q.get('l') ? (q.get('l').slice(0,2) === 'fr' ? 'fr' : 'en') : 'fr';
+let selection = (q.get('f') || '').split(',').filter(k => FILMS[k]);
+if (!selection.length) selection = PAR_TYPE[q.get('t')] || PAR_TYPE.defaut;
+let agence = (q.get('a') || '').slice(0, 80);
+let typeDest = (q.get('t') || '').slice(0, 20);
+let idee = '';
+let prenom = '';
+const FR = {};
+
+function rpc(type, detail) {
+  if (!jeton) return Promise.resolve({});
+  return fetch(SUPA + '/rest/v1/rpc/sfa_presentation', {method:'POST', headers:{apikey:ANON, Authorization:'Bearer ' + ANON, 'Content-Type':'application/json'},
+    body: JSON.stringify({p_jeton: jeton, p_type: type, p_detail: detail || null})}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+}
+function note(type, detail) { rpc(type, detail); }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function mailto() {
+  const en = langue === 'en';
+  const sujet = (en ? 'Shoot' : 'Tournage') + (agence ? ' · ' + agence : '');
+  const corps = en
+    ? "Hi Yann,\n\nWe have a shoot coming up.\n\nClient:\nKind of film:\nDate:\n\n"
+    : "Bonjour Yann,\n\nNous avons un tournage en vue.\n\nClient :\nType de film :\nDate :\n\n";
+  return 'mailto:silverframeagency@gmail.com?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+}
+
+function rendre() {
+  document.documentElement.lang = langue;
+  document.querySelectorAll('[data-t]').forEach(e => {
+    const k = e.dataset.t;
+    if (!(k in FR)) FR[k] = e.innerHTML;
+    e.innerHTML = langue === 'en' && T.en[k] ? T.en[k] : FR[k];
+  });
+  document.getElementById('langue').textContent = langue === 'en' ? 'FR' : 'EN';
+  const base = T[langue].kicker;
+  document.getElementById('kicker').textContent = (agence ? (prenom ? prenom + ', ' : '') + agence + ' · ' : '') + base;
+  if (agence) {
+    document.getElementById('titreBobines').textContent = langue === 'en' ? 'Three films picked for ' + agence : 'Trois films choisis pour ' + agence;
+    document.getElementById('titreContact').textContent = langue === 'en' ? 'A shoot coming up at ' + agence + '?' : 'Un tournage en vue chez ' + agence + ' ?';
+    document.title = 'SilverFrame · ' + agence;
+  }
+  const bloc = document.getElementById('perso');
+  document.getElementById('persoIdee').textContent = idee;
+  if (agence && (idee || document.getElementById('persoVideo').children.length)) {
+    bloc.hidden = false;
+    bloc.classList.toggle('sans-video', !document.getElementById('persoVideo').children.length);
+    document.getElementById('persoTitre').textContent = (langue === 'en' ? 'What I would do for ' : 'Ce que je ferais pour ') + agence;
+  }
+  const href = mailto();
+  document.querySelectorAll('[data-mail]').forEach(a => { a.href = href; a.onclick = () => note('contact', 'mail-' + a.dataset.mail); });
+  const s = selection.slice(0, 3);
+  document.getElementById('liste').innerHTML = s.map((k, i) => {
+    const f = FILMS[k];
+    return `<article class="bobine" onclick="lire('${k}')" tabindex="0" onkeydown="if(event.key==='Enter')lire('${k}')">
+      <div class="img"><img src="media/films/${k}.jpg?v=2" alt="${esc(f.client)}" loading="lazy"><i>▶</i><span>${f.duree}</span></div>
+      <div class="num">${i + 1}/3</div><h3>${esc(f.client)}</h3><p>${esc(f.titre[langue])}</p>
+      <div class="gen mono">${esc(f.gen[langue])} : Yann V.</div></article>`;
+  }).join('');
+  const reste = Object.keys(FILMS).filter(k => !s.includes(k));
+  document.getElementById('autres').innerHTML = `<span class="mono">${T[langue].autres}</span> ` + reste.map(k => `<button type="button" onclick="lire('${k}')">${esc(FILMS[k].client)}</button>`).join('');
+}
+
+function ouvrir(html, titre, vertical) {
+  const c = document.getElementById('cadre');
+  c.className = 'cadre' + (vertical ? ' vertical' : '');
+  c.innerHTML = html;
+  document.getElementById('lecteurTitre').textContent = titre;
+  document.getElementById('lecteur').classList.add('ouvert');
+  document.body.style.overflow = 'hidden';
+}
+function lire(k) {
+  const f = FILMS[k];
+  ouvrir(`<iframe src="https://player.vimeo.com/video/${f.vimeo}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`, f.client + ' · ' + f.titre[langue], f.v);
+  note('film', k);
+}
+function voirFilm() {
+  ouvrir(`<video src="media/silverframe-film${langue === 'en' ? '-en' : ''}.mp4" poster="media/boucle.jpg" controls autoplay playsinline></video>`, 'SilverFrame · 1:00', false);
+  note('film', 'film-silverframe');
+}
+function fermer() {
+  document.getElementById('lecteur').classList.remove('ouvert');
+  document.getElementById('cadre').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
+document.getElementById('lecteur').addEventListener('click', e => { if (e.target.id === 'lecteur') fermer(); });
+document.getElementById('langue').onclick = () => { langue = langue === 'en' ? 'fr' : 'en'; rendre(); };
+
+// en-tête plein après le défilement, barre mobile une fois l'ouverture passée
+const tete = document.getElementById('tete'), barre = document.getElementById('barre');
+function defile() { const y = window.scrollY; tete.classList.toggle('plein', y > 40); barre.classList.toggle('vue', y > window.innerHeight * .6); }
+addEventListener('scroll', defile, {passive: true}); defile();
+
+const boucle = document.getElementById('boucle'), tcEl = document.getElementById('tc');
+const lancer = () => boucle.play().catch(() => {});
+lancer(); boucle.addEventListener('canplay', lancer, {once: true});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lancer(); });
+(function tc() { const s = boucle.currentTime || 0, t = Math.floor(s);
+  tcEl.textContent = [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60, Math.floor((s % 1) * 24)].map(n => String(n).padStart(2, '0')).join(':');
+  requestAnimationFrame(tc); })();
+
+rendre();
+// 'v2' dans le détail de la vue : sert au bilan A/B (les anciennes vues sans détail ou 'v1' = ancienne page)
+rpc('vue', 'v2').then(d => {
+  if (!d || !d.agence) return;
+  agence = d.agence; prenom = d.prenom || '';
+  if (!q.get('l') && d.langue) langue = d.langue === 'fr' ? 'fr' : 'en';
+  if (Array.isArray(d.films) && d.films.filter(k => FILMS[k]).length) selection = d.films.filter(k => FILMS[k]);
+  if (d.type && !q.get('t')) typeDest = d.type;
+  idee = d.idee || '';
+  rendre();
+});
+if (/^[a-z0-9]{6,20}$/i.test(jeton)) {
+  fetch('media/perso/' + jeton + '.mp4', {method: 'HEAD'}).then(r => {
+    if (!r.ok) return;
+    const v = document.createElement('video');
+    v.src = 'media/perso/' + jeton + '.mp4'; v.poster = 'media/perso/' + jeton + '.jpg';
+    v.controls = true; v.playsInline = true; v.preload = 'none';
+    v.addEventListener('play', () => note('film', 'video-perso'), {once: true});
+    document.getElementById('persoVideo').appendChild(v);
+    rendre();
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

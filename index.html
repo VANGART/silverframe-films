@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Test A/B (15/12/2026) : un jeton sur deux voit la page v2 (Presentation-v2.html). ?v=1 ou ?v=2 force la version. Sans jeton : ancienne page. */
+(function(){var q=new URLSearchParams(location.search),v=q.get('v'),c=q.get('c')||'',s=0;
+for(var i=0;i<c.length;i++)s+=c.charCodeAt(i);
+if(v==='2'||(v!=='1'&&c&&s%2===1))location.replace('v2.html'+location.search+location.hash);})();
+</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SilverFrame · Yann V., réalisateur à Lyon</title>
@@ -340,7 +346,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) lanc
   requestAnimationFrame(tc); })();
 
 rendre();
-rpc('vue').then(d => {
+rpc('vue', 'v1').then(d => {
   if (!d || !d.agence) return;
   agence = d.agence; prenom = d.prenom || '';
   if (!q.get('l') && d.langue) langue = d.langue === 'fr' ? 'fr' : 'en';
