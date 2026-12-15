@@ -269,6 +269,12 @@ let typeDest = (q.get('t') || '').slice(0, 20);
 let idee = '';
 let prenom = '';
 const FR = {};
+// contact = entreprise (marque, exposant, organisateur, sport, vin) : autres textes, pas de « vous gardez le client »
+const MARQUE = ['marque','exposant','organisateur','sport','vin'];
+const MQ = {
+  fr:{h1a:'Votre film,',h1b:"de l'idée à la livraison.",sous:"Je tourne, je monte, j'étalonne, puis je décline pour les réseaux et les salons. Une seule personne, du début à la fin.",e1p:"Un mail de deux lignes : l'événement, le produit ou la campagne, la date si vous l'avez.",e2p:"Une idée de réalisation et une estimation claire, construites selon vos besoins.",s_titre:'Un salon, une campagne, un lancement ?'},
+  en:{h1a:'Your film,',h1b:'from idea to delivery.',sous:'I shoot, edit and grade, then cut versions for social and trade shows. One person, start to finish.',e1p:'Two lines by email: the event, the product or the campaign, the date if you have one.',e2p:'A direction idea and a clear estimate, built around what you need.',s_titre:'A trade show, a campaign, a launch?'}
+};
 
 function rpc(type, detail) {
   if (!jeton) return Promise.resolve({});
@@ -301,6 +307,11 @@ function rendre() {
     document.getElementById('titreBobines').textContent = langue === 'en' ? 'Three films picked for ' + agence : 'Trois films choisis pour ' + agence;
     document.getElementById('titreContact').textContent = langue === 'en' ? 'A shoot coming up at ' + agence + '?' : 'Un tournage en vue chez ' + agence + ' ?';
     document.title = 'SilverFrame · ' + agence;
+  }
+  if (MARQUE.includes(typeDest)) {
+    const m = MQ[langue];
+    ['h1a','h1b','sous','e1p','e2p'].forEach(k => document.querySelector('[data-t="' + k + '"]').textContent = m[k]);
+    document.getElementById('titreContact').textContent = agence ? m.s_titre.replace(/\s*\?$/, '') + (langue === 'en' ? ' at ' : ' chez ') + agence + (langue === 'en' ? '?' : ' ?') : m.s_titre;
   }
   const bloc = document.getElementById('perso');
   document.getElementById('persoIdee').textContent = idee;
